@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>郵局小郵差：學睇磅大挑戰</title>
+  <title>郵局小郵差：看磅大挑戰</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Noto Sans TC -->
@@ -274,8 +274,8 @@
       padding: clamp(4px, 0.8cqh, 8px) clamp(12px, 1.8cqw, 18px);
     }
     .stage-modal-dial {
-      width: min(calc(96dvh - 108px), calc(96vw - 40px));
-      height: min(calc(96dvh - 108px), calc(96vw - 40px));
+      width: min(calc(96dvh - 128px), calc(96vw - 40px));
+      height: min(calc(96dvh - 128px), calc(96vw - 40px));
     }
 
     /* Ultra-Compact Top Bars for Landscape Phones (Keep Text >= 14px) */
@@ -478,9 +478,9 @@
         <line x1="28" y1="49" x2="36" y2="49" />
       </svg>
     </div>
-    <h2 class="text-2xl font-black mb-2 tracking-wide">請將手機打橫玩！</h2>
+    <h2 class="text-2xl font-black mb-2 tracking-wide">請將手機橫向放置！</h2>
     <p class="text-sm font-bold text-emerald-100 max-w-xs mb-6 leading-relaxed">
-      橫向螢幕可以睇得更清楚郵局櫃枱同磅面每一小格刻度，答題更輕鬆！
+      橫向螢幕能更清楚顯示郵局櫃枱及磅面每一小格刻度，作答更輕鬆！
     </p>
     <button id="dismissRotateBtn" type="button"
       class="btn-game bg-white/15 hover:bg-white/25 border border-white/40 text-white text-sm font-bold px-5 py-2.5 rounded-full">
@@ -504,14 +504,14 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h1 class="compact-title text-base sm:text-xl font-black tracking-tight text-[#145535] truncate">
-              郵局小郵差：學睇磅大挑戰
+              郵局小郵差：看磅大挑戰
             </h1>
             <span class="hidden lg:inline-block text-sm font-black bg-emerald-50 text-[#1b7a4c] border border-emerald-200 px-2.5 py-0.5 rounded-full shrink-0">
               香港小學數學
             </span>
           </div>
           <p class="compact-subtitle text-sm font-bold text-slate-500 truncate">
-            一號窗口執勤中，幫街坊磅重、包裝同寄出包裹！
+            一號窗口執勤中，為市民秤重、包裝並寄出包裹！
           </p>
         </div>
       </div>
@@ -651,23 +651,23 @@
       <div class="absolute inset-0 z-40 pointer-events-none">
 
         <!-- KAHOOT TEACHING REVIEW BACKDROP (Covers Post Office & Customer so only Scale is shown) -->
-        <div id="teachingReviewBackdrop" class="hidden absolute inset-0 bg-gradient-to-b from-slate-50 via-white to-sky-50 pointer-events-none"></div>
+        <div id="teachingReviewBackdrop" class="hidden absolute inset-0 z-0 bg-gradient-to-b from-slate-50 via-white to-sky-50 pointer-events-none"></div>
 
         <!-- Compact Hint Banner for Teaching Review (Only visible when teacher clicks 睇貼士) -->
-        <div id="teachingHintBanner" class="hidden stage-speech-box pointer-events-auto absolute top-[3%] left-[2.5%] max-w-[34%] bg-amber-50/95 border-2 border-amber-300 shadow-md">
-          <div class="stage-badge-text inline-flex items-center font-black rounded-full bg-amber-200 text-amber-900 mb-1">💡 睇磅貼士</div>
+        <div id="teachingHintBanner" class="hidden stage-speech-box pointer-events-auto absolute top-[3%] left-[2.5%] z-30 max-w-[34%] bg-amber-50/95 border-2 border-amber-300 shadow-md">
+          <div class="stage-badge-text inline-flex items-center font-black rounded-full bg-amber-200 text-amber-900 mb-1">💡 看磅提示</div>
           <p id="teachingHintText" class="stage-speech-text font-bold text-slate-700"></p>
         </div>
 
         <!-- TOP-LEFT: Customer Speech Bubble -->
         <div id="speechBubble"
-          class="stage-speech-box pointer-events-auto absolute top-[2.5%] left-[2.5%] w-[60%] max-w-[590px] bg-white/95 backdrop-blur-sm shadow-lg border-2 border-slate-200/90">
+          class="stage-speech-box pointer-events-auto absolute top-[2.5%] left-[2.5%] z-30 w-[60%] max-w-[590px] bg-white/95 backdrop-blur-sm shadow-lg border-2 border-slate-200/90">
           <div class="flex items-center justify-between gap-2 mb-0.5 sm:mb-1">
             <span id="speakerNameTag" class="stage-badge-text inline-flex items-center font-black rounded-full bg-purple-100 text-purple-800">
               陳婆婆
             </span>
             <span id="hintLevelBadge" class="stage-badge-text hidden font-black rounded-full bg-amber-200 text-amber-900">
-              💡 貼士 1/2
+              💡 提示 1/2
             </span>
           </div>
           <p id="speechText" class="stage-speech-text font-bold text-slate-700">
@@ -676,10 +676,10 @@
         </div>
 
         <!-- TOP-RIGHT: Hint & Magnifier Buttons -->
-        <div class="pointer-events-auto absolute top-[3%] right-[2.5%] flex flex-col gap-1.5 sm:gap-2">
+        <div class="pointer-events-auto absolute top-[3%] right-[2.5%] z-30 flex flex-col gap-1.5 sm:gap-2">
           <button id="hintBtn" type="button"
             class="stage-action-btn btn-game flex items-center justify-center gap-1 bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-900 font-black rounded-full shadow-md disabled:opacity-50">
-            <span>💡</span><span>睇貼士</span>
+            <span>💡</span><span>看提示</span>
           </button>
           <button id="zoomBtn" type="button"
             class="stage-action-btn btn-game flex items-center justify-center gap-1 bg-sky-100 hover:bg-sky-200 border-2 border-sky-300 text-sky-900 font-black rounded-full shadow-md">
@@ -688,7 +688,7 @@
         </div>
 
         <!-- LEFT COUNTER: Interactive Kitchen Scale SVG (Scales proportionally with 16:9 stage) -->
-        <div id="scaleContainer" class="pointer-events-auto absolute left-[2.5%] bottom-[2%] w-[38%] transition-all duration-300">
+        <div id="scaleContainer" class="pointer-events-auto absolute left-[4%] bottom-[1.5%] z-10 w-[32%] transition-all duration-300">
           <svg id="scaleSvg" viewBox="20 0 340 445" class="w-full h-auto overflow-visible drop-shadow-xl">
             <defs>
               <!-- Green Scale Gradients -->
@@ -798,6 +798,7 @@
               <circle cx="190" cy="312" r="102" fill="url(#dialFaceGrad)" stroke="#1e293b" stroke-width="3.5" />
               <g id="hintOverlayLayer"></g>
               <g id="dialTicksLayer"></g>
+              <g id="hintTicksTopLayer"></g>
               <text id="dialCapacityText" x="190" y="274" text-anchor="middle" font-size="18" font-weight="800" fill="#1e293b">1000 g</text>
               <!-- Red Pointer Needle -->
               <g id="needleGroup" transform="rotate(0, 190, 312)" filter="url(#needleShadow)">
@@ -810,7 +811,7 @@
         </div>
 
         <!-- BOTTOM-RIGHT: Answer Panel (iOS Liquid Glass: 4-Color MC / Touch Keypad) -->
-        <div id="answerPanelContainer" class="stage-answer-panel pointer-events-auto absolute right-[2.2%] bottom-[2.8%] w-[50%] max-w-[490px] liquid-glass-panel">
+        <div id="answerPanelContainer" class="stage-answer-panel pointer-events-auto absolute right-[2.2%] bottom-[2.8%] z-20 w-[50%] max-w-[490px] liquid-glass-panel">
 
           <!-- Mode 1: Multiple Choice Grid (4 Colors Only) -->
           <div id="mcArea" class="stage-mc-grid grid grid-cols-2">
@@ -859,7 +860,7 @@
         </div>
 
         <!-- BOTTOM-RIGHT (KAHOOT TEACHER LIVE HUD): Replaces Answer Panel during live competition -->
-        <div id="teacherLiveHud" class="hidden stage-answer-panel pointer-events-auto absolute right-[2.2%] bottom-[2.8%] w-[46%] max-w-[430px] liquid-glass-panel">
+        <div id="teacherLiveHud" class="hidden stage-answer-panel pointer-events-auto absolute right-[2.2%] bottom-[2.8%] z-20 w-[46%] max-w-[430px] liquid-glass-panel">
           <div class="flex items-center justify-between gap-2 mb-2">
             <div class="flex items-center gap-2">
               <span id="hudQBadge" class="stage-badge-text bg-violet-600 text-white font-black rounded-full shadow-sm">第 1 / 10 題</span>
@@ -886,7 +887,7 @@
         </div>
 
         <!-- BOTTOM-RIGHT (KAHOOT TEACHER TEACHING REVIEW BAR): Shown when viewing scale during explanation -->
-        <div id="teacherReviewBar" class="hidden stage-answer-panel pointer-events-auto absolute right-[2.2%] bottom-[2.8%] liquid-glass-panel flex items-center gap-2">
+        <div id="teacherReviewBar" class="hidden stage-answer-panel pointer-events-auto absolute right-[2.2%] bottom-[2.8%] z-20 liquid-glass-panel flex items-center gap-2">
           <button id="reviewBackResultBtn" type="button"
             class="stage-action-btn btn-game bg-sky-600 hover:bg-sky-700 text-white font-black rounded-xl shadow">
             📊 返回結算
@@ -1051,7 +1052,7 @@
           <div class="flex items-center justify-center gap-3 flex-wrap pt-1">
             <button id="resultShowScaleBtn" type="button"
               class="btn-game bg-sky-500 hover:bg-sky-400 text-white font-black text-base sm:text-lg px-5 py-2 rounded-full shadow-lg border-2 border-sky-200">
-              🔍 顯示題目（睇磅講解）
+              🔍 顯示題目（看磅講解）
             </button>
             <button id="resultNextLbBtn" type="button"
               class="btn-game bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:from-violet-400 hover:to-fuchsia-400 text-white font-black text-base sm:text-lg px-6 py-2 rounded-full shadow-lg border-2 border-violet-200">
@@ -1131,10 +1132,16 @@
           <span class="text-lg sm:text-2xl">🔍</span>
           <h3 id="modalScaleTitle" class="text-base sm:text-xl font-black text-slate-800 truncate">放大磅面：1000 g 橙磅</h3>
         </div>
-        <button id="closeMagnifierBtn" type="button"
-          class="btn-game bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm sm:text-base font-black px-3.5 py-1 rounded-full shrink-0">
-          ✕ 關閉
-        </button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="modalHintBtn" type="button"
+            class="btn-game flex items-center gap-1 bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-900 text-sm sm:text-base font-black px-3.5 py-1 rounded-full shadow-sm disabled:opacity-50">
+            <span>💡</span><span>看提示</span>
+          </button>
+          <button id="closeMagnifierBtn" type="button"
+            class="btn-game bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm sm:text-base font-black px-3.5 py-1 rounded-full">
+            ✕ 關閉
+          </button>
+        </div>
       </div>
 
       <!-- Maximized Zoomed Dial SVG (Fills available viewport height & width) -->
@@ -1144,6 +1151,7 @@
           <circle cx="190" cy="312" r="102" fill="url(#dialFaceGrad)" stroke="#1e293b" stroke-width="3.5" />
           <g id="modalHintOverlayLayer"></g>
           <g id="modalDialTicksLayer"></g>
+          <g id="modalHintTicksTopLayer"></g>
           <text id="modalDialCapacityText" x="190" y="274" text-anchor="middle" font-size="18" font-weight="800" fill="#1e293b">1000 g</text>
           <g id="modalNeedleGroup" transform="rotate(0, 190, 312)" filter="url(#needleShadow)">
             <polygon points="190,224 185.5,312 183,332 197,332 194.5,312" fill="#ef4444" stroke="#b91c1c" stroke-width="0.8" stroke-linejoin="round" />
@@ -1153,8 +1161,8 @@
         </svg>
       </div>
 
-      <p id="modalScaleSubtext" class="mt-1 text-sm sm:text-base font-bold text-slate-500 text-center shrink-0">
-        細心數清楚每 1 小格代表幾多克！
+      <p id="modalScaleSubtext" class="mt-1.5 text-sm sm:text-base font-bold text-slate-500 text-center shrink-0 max-w-2xl leading-snug">
+        請細心數清楚每 1 小格代表多少克！
       </p>
     </div>
   </div>
@@ -1171,7 +1179,7 @@
         <button id="closeRoleModalBtn" type="button" class="btn-game w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 font-black text-slate-600">✕</button>
       </div>
       <p class="text-sm sm:text-base font-bold text-slate-500 mb-4">
-        請選擇你嘅身分！老師開設房間投射大螢幕，學生輸入房號即可即時作答鬥快鬥準！
+        請選擇你的身分！老師開設房間並投影至大螢幕，學生輸入房號即可即時搶答，比拼速度與準確度！
       </p>
 
       <!-- GAS Server URL Config Box (Hidden automatically once DEFAULT_GAS_URL is hardcoded) -->
@@ -1310,7 +1318,7 @@
         <h2 class="text-2xl font-black mb-1">成功加入房間！</h2>
         <p id="stuWelcomeName" class="text-lg font-bold text-emerald-300 mb-4">你好，小明！</p>
         <div class="bg-white/10 border border-white/20 rounded-2xl p-4 mb-4">
-          <div class="text-base font-bold text-violet-100 animate-pulse">⏳ 請望住老師大螢幕，等待比賽開始...</div>
+          <div class="text-base font-bold text-violet-100 animate-pulse">⏳ 請注視老師的大螢幕，等待比賽開始...</div>
           <div id="stuLobbyCount" class="text-sm font-bold text-slate-300 mt-2">房間內目前有 1 位同學</div>
         </div>
       </div>
@@ -1320,7 +1328,7 @@
         <!-- Question Progress & Countdown -->
         <div class="flex items-center justify-between bg-white/10 border border-white/20 rounded-2xl px-4 py-2">
           <span id="stuQBadge" class="font-black text-base sm:text-lg text-amber-300">第 1 / 10 題</span>
-          <span id="stuScaleHint" class="text-sm font-bold text-violet-200">👀 睇實大螢幕個磅！</span>
+          <span id="stuScaleHint" class="text-sm font-bold text-violet-200">👀 請留意大螢幕上的磅！</span>
           <span id="stuTimerText" class="font-black text-lg bg-slate-900/80 px-3 py-0.5 rounded-full">40s</span>
         </div>
 
@@ -1373,7 +1381,7 @@
         <div id="stuSubmittedBox" class="hidden bg-white/15 border-2 border-emerald-300/60 rounded-3xl p-6 text-center animate-bubble">
           <div class="text-5xl mb-2">📨</div>
           <div class="text-xl font-black text-emerald-300 mb-1">已提交答案！</div>
-          <div id="stuSubmittedAnswerText" class="text-base font-bold text-white mb-2">你揀咗：---</div>
+          <div id="stuSubmittedAnswerText" class="text-base font-bold text-white mb-2">你選擇了：---</div>
           <div class="text-sm font-bold text-violet-200 animate-pulse">等待其他同學作答及老師結算...</div>
         </div>
       </div>
@@ -1381,7 +1389,7 @@
       <!-- STU VIEW 4: ROUND RESULT FEEDBACK -->
       <div id="stuResultView" class="hidden w-full max-w-md rounded-3xl p-6 text-center shadow-2xl border-2 animate-bubble">
         <div id="stuResEmoji" class="text-6xl mb-2">🎉</div>
-        <h3 id="stuResTitle" class="text-2xl font-black mb-1">答啱咗！</h3>
+        <h3 id="stuResTitle" class="text-2xl font-black mb-1">答對了！</h3>
         <div id="stuResPoints" class="text-4xl font-black text-amber-300 my-2">+92 分</div>
         <div id="stuResCorrectText" class="text-base font-bold bg-black/25 rounded-xl py-2 px-4 inline-block mb-3">
           正確答案：---
@@ -1393,7 +1401,7 @@
       <div id="stuRankView" class="hidden w-full max-w-md bg-white/10 border border-white/25 rounded-3xl p-5 text-center shadow-2xl">
         <div id="stuRankHeader" class="text-lg font-black text-amber-300 mb-2">🏆 即時龍虎榜</div>
         <div class="bg-white/15 rounded-2xl p-4 mb-4 border border-white/20">
-          <div class="text-sm font-bold text-violet-200">你目前嘅排名</div>
+          <div class="text-sm font-bold text-violet-200">你目前的排名</div>
           <div id="stuMyRankBig" class="text-4xl font-black text-white my-1">第 1 名</div>
           <div id="stuMyRankDelta" class="text-base font-black text-emerald-300">總分：0 分</div>
         </div>
@@ -1524,8 +1532,8 @@
           id: 'grandma',
           name: '陳婆婆',
           tagBg: 'bg-purple-100 text-purple-800',
-          greeting: (item) => `郵差仔你好！麻煩幫我磅下呢${item.measure}<span class="text-rose-600 font-black">${item.name}</span>有幾重，我想寄俾外國嘅孫仔呀！`,
-          thanks: (label) => `太好喇！啱啱好係 <span class="text-[#1b7a4c] font-black">${label}</span>！多謝你幫我包得咁企理呀，乖仔！`,
+          greeting: (item) => `小郵差你好！麻煩幫我量度這${item.measure}<span class="text-rose-600 font-black">${item.name}</span>有多重，我想寄給外國的孫兒呢！`,
+          thanks: (label) => `太好了！正好是 <span class="text-[#1b7a4c] font-black">${label}</span>！謝謝你幫我包裝得這麼整齊，真乖！`,
           renderSvg: (mood) => {
             const mouth = mood === 'happy'
               ? `<path d="M 86,106 Q 100,122 114,106 Z" fill="#be123c"/>`
@@ -1558,8 +1566,8 @@
           id: 'athlete',
           name: '運動員阿明',
           tagBg: 'bg-sky-100 text-sky-800',
-          greeting: (item) => `哈囉！我要寄呢${item.measure}<span class="text-sky-600 font-black">${item.name}</span>俾隊友，麻煩幫我磅下佢有幾重呀！`,
-          thanks: (label) => `掂晒！<span class="text-[#1b7a4c] font-black">${label}</span> 準確無誤！效率超高，唔該晒小郵差！`,
+          greeting: (item) => `你好！我要寄這${item.measure}<span class="text-sky-600 font-black">${item.name}</span>給隊友，麻煩幫我量度它的重量！`,
+          thanks: (label) => `太棒了！<span class="text-[#1b7a4c] font-black">${label}</span> 準確無誤！效率真高，非常感謝小郵差！`,
           renderSvg: (mood) => {
             const mouth = mood === 'happy'
               ? `<path d="M 84,104 Q 100,122 116,104 Z" fill="#e11d48"/>`
@@ -1590,8 +1598,8 @@
           id: 'chef',
           name: '甜品師莉莉',
           tagBg: 'bg-rose-100 text-rose-800',
-          greeting: (item) => `你好呀！我準備好呢${item.measure}<span class="text-rose-600 font-black">${item.name}</span>想寄俾客人，唔該幫我磅一磅重呀！`,
-          thanks: (label) => `嘩，<span class="text-[#1b7a4c] font-black">${label}</span> 啱啱好！包得咁靚，客人收到一定好開心！`,
+          greeting: (item) => `你好！我準備好這${item.measure}<span class="text-rose-600 font-black">${item.name}</span>想寄給客人，請幫我量度一下重量！`,
+          thanks: (label) => `哇，<span class="text-[#1b7a4c] font-black">${label}</span> 剛剛好！包裝得這麼漂亮，客人收到一定很開心！`,
           renderSvg: (mood) => {
             const mouth = mood === 'happy'
               ? `<path d="M 86,105 Q 100,120 114,105 Z" fill="#e11d48"/>`
@@ -1625,10 +1633,10 @@
         },
         {
           id: 'student',
-          name: '學生仔樂仔',
+          name: '學生樂仔',
           tagBg: 'bg-amber-100 text-amber-800',
-          greeting: (item) => `郵差哥哥／姐姐！我想寄呢${item.measure}<span class="text-teal-600 font-black">${item.name}</span>俾好朋友，可唔可以幫我睇下幾重呀？`,
-          thanks: (label) => `耶！原來係 <span class="text-[#1b7a4c] font-black">${label}</span>！你好犀利呀，多謝你幫我寄出！`,
+          greeting: (item) => `郵差哥哥／姐姐！我想寄這${item.measure}<span class="text-teal-600 font-black">${item.name}</span>給好朋友，可以幫我看看有多重嗎？`,
+          thanks: (label) => `太好了！原來是 <span class="text-[#1b7a4c] font-black">${label}</span>！你真厲害，謝謝你幫我寄出！`,
           renderSvg: (mood) => {
             const mouth = mood === 'happy'
               ? `<path d="M 85,104 Q 100,120 115,104 Z" fill="#e11d48"/>`
@@ -1658,10 +1666,10 @@
         },
         {
           id: 'grocer',
-          name: '水果檔強哥',
+          name: '水果店強哥',
           tagBg: 'bg-lime-100 text-lime-800',
-          greeting: (item) => `早晨呀小郵差！呢${item.measure}<span class="text-emerald-600 font-black">${item.name}</span>最新鮮架，幫我磅重寄俾熟客啦！`,
-          thanks: (label) => `哈哈！<span class="text-[#1b7a4c] font-black">${label}</span> 足秤又準確！多謝晒你幫忙！`,
+          greeting: (item) => `早安，小郵差！這${item.measure}<span class="text-emerald-600 font-black">${item.name}</span>最新鮮了，請幫我秤重寄給熟客吧！`,
+          thanks: (label) => `哈哈！<span class="text-[#1b7a4c] font-black">${label}</span> 準確無誤！十分感謝你的幫忙！`,
           renderSvg: (mood) => {
             const mouth = mood === 'happy'
               ? `<path d="M 84,108 Q 100,124 116,108 Z" fill="#be123c"/>`
@@ -1692,8 +1700,8 @@
           id: 'artist',
           name: '文青阿美',
           tagBg: 'bg-teal-100 text-teal-800',
-          greeting: (item) => `唔該晒！我想將呢${item.measure}<span class="text-teal-600 font-black">${item.name}</span>寄去台北，麻煩幫我磅下有幾重呀！`,
-          thanks: (label) => `原來係 <span class="text-[#1b7a4c] font-black">${label}</span>！個郵戳好有質感呀，唔該晒你！`,
+          greeting: (item) => `你好！我想把這${item.measure}<span class="text-teal-600 font-black">${item.name}</span>寄往台北，麻煩幫我量度有多重！`,
+          thanks: (label) => `原來是 <span class="text-[#1b7a4c] font-black">${label}</span>！這個郵戳很有質感，十分感謝你！`,
           renderSvg: (mood) => {
             const mouth = mood === 'happy'
               ? `<path d="M 88,105 Q 100,118 112,105 Z" fill="#e11d48"/>`
@@ -2196,6 +2204,7 @@
         dialTicksLayer: document.getElementById('dialTicksLayer'),
         dialCapacityText: document.getElementById('dialCapacityText'),
         hintOverlayLayer: document.getElementById('hintOverlayLayer'),
+        hintTicksTopLayer: document.getElementById('hintTicksTopLayer'),
         needleGroup: document.getElementById('needleGroup'),
 
         mcArea: document.getElementById('mcArea'),
@@ -2217,11 +2226,13 @@
         parcelWeightLabel: document.getElementById('parcelWeightLabel'),
 
         magnifierModal: document.getElementById('magnifierModal'),
+        modalHintBtn: document.getElementById('modalHintBtn'),
         closeMagnifierBtn: document.getElementById('closeMagnifierBtn'),
         modalScaleTitle: document.getElementById('modalScaleTitle'),
         modalScaleSubtext: document.getElementById('modalScaleSubtext'),
         modalDialTicksLayer: document.getElementById('modalDialTicksLayer'),
         modalHintOverlayLayer: document.getElementById('modalHintOverlayLayer'),
+        modalHintTicksTopLayer: document.getElementById('modalHintTicksTopLayer'),
         modalDialCapacityText: document.getElementById('modalDialCapacityText'),
         modalNeedleGroup: document.getElementById('modalNeedleGroup')
       };
@@ -2285,7 +2296,8 @@
         els.dialCapacityText.setAttribute('y', isG2000 ? '284' : '274');
         els.modalDialCapacityText.setAttribute('y', isG2000 ? '284' : '274');
         els.modalScaleTitle.textContent = `放大磅面：${scale.name}`;
-        els.modalScaleSubtext.textContent = `呢個磅最大量度 ${capacityLabel}，每 1 小格代表 ${scale.smallStep} g！`;
+        els.modalScaleSubtext.className = 'mt-1.5 text-sm sm:text-base font-bold text-slate-500 text-center shrink-0 max-w-2xl leading-snug';
+        els.modalScaleSubtext.textContent = `這個磅最大量度 ${capacityLabel}，每 1 小格代表 ${scale.smallStep} g！`;
 
         const totalDivs = scale.max / scale.smallStep;
         let ticksSvg = '';
@@ -2354,6 +2366,8 @@
         els.modalDialTicksLayer.innerHTML = ticksSvg;
         els.hintOverlayLayer.innerHTML = '';
         els.modalHintOverlayLayer.innerHTML = '';
+        els.hintTicksTopLayer.innerHTML = '';
+        els.modalHintTicksTopLayer.innerHTML = '';
       }
 
       /* ===================================================================
@@ -2376,6 +2390,19 @@
         };
       }
 
+      function getTickStyle(val, scale) {
+        const isG2000 = scale.id === 'g2000';
+        const isSuperMajor = Boolean(scale.superMajorStep && val % scale.superMajorStep === 0);
+        const isMajor = val % scale.majorStep === 0;
+        const isMedium = Boolean(scale.mediumStep && !isMajor && val % scale.mediumStep === 0);
+        const outerR = DIAL_R - 1.5;
+
+        if (isSuperMajor) return { outerR, innerR: outerR - 15.5, width: 3.6 };
+        if (isMajor) return { outerR, innerR: outerR - (isG2000 ? 12 : 17), width: isG2000 ? 2.5 : 3.8 };
+        if (isMedium) return { outerR, innerR: outerR - (scale.id === 'kg2' ? 16 : isG2000 ? 9.5 : 13.5), width: isG2000 ? 1.9 : 3.0 };
+        return { outerR, innerR: outerR - (isG2000 ? 6.5 : 9.5), width: isG2000 ? 1.4 : 2.3 };
+      }
+
       function renderDialHintOverlay(level) {
         const scale = state.currentScale;
         const target = state.targetWeight;
@@ -2383,45 +2410,57 @@
 
         const baseAngle = (baseWeight / scale.max) * 360;
         const targetAngle = (target / scale.max) * 360;
-
-        let svg = '';
         const baseRad = ((baseAngle - 90) * Math.PI) / 180;
-        const bx = DIAL_CX + (DIAL_R - 10) * Math.cos(baseRad);
-        const by = DIAL_CY + (DIAL_R - 10) * Math.sin(baseRad);
+        const targetRad = ((targetAngle - 90) * Math.PI) / 180;
 
-        // Level 1+: Glowing green marker on the major/anchor tick just passed
-        svg += `
-          <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="11" fill="#10b981" opacity="0.38" class="hint-pulse"/>
-          <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="4.8" fill="#059669"/>
+        let underSvg = '';
+        let topSvg = '';
+
+        // Level 1+: Sleek lit green base tick line (exact rounded cap + soft glow, no blocky rectangle)
+        const baseTick = getTickStyle(baseWeight, scale);
+        const bx1 = DIAL_CX + baseTick.outerR * Math.cos(baseRad);
+        const by1 = DIAL_CY + baseTick.outerR * Math.sin(baseRad);
+        const bx2 = DIAL_CX + baseTick.innerR * Math.cos(baseRad);
+        const by2 = DIAL_CY + baseTick.innerR * Math.sin(baseRad);
+
+        topSvg += `
+          <line x1="${bx1.toFixed(2)}" y1="${by1.toFixed(2)}" x2="${bx2.toFixed(2)}" y2="${by2.toFixed(2)}"
+            stroke="#16a34a" stroke-width="${baseTick.width.toFixed(1)}" stroke-linecap="round"
+            style="filter: drop-shadow(0 0 2.5px rgba(34, 197, 94, 0.95));"/>
         `;
 
-        // Level 2: Glowing golden arc + dots for each small tick counted
+        // Level 2: Soft translucent amber band behind ticks + sleek lit orange target tick on top
         if (level >= 2 && extraTicks > 0) {
-          const arcR = DIAL_R - 10;
-          const startRad = ((baseAngle - 90) * Math.PI) / 180;
-          const endRad = ((targetAngle - 90) * Math.PI) / 180;
-          const sx = DIAL_CX + arcR * Math.cos(startRad);
-          const sy = DIAL_CY + arcR * Math.sin(startRad);
-          const ex = DIAL_CX + arcR * Math.cos(endRad);
-          const ey = DIAL_CY + arcR * Math.sin(endRad);
+          const smallLen = scale.id === 'g2000' ? 6.5 : 9.5;
+          const arcR = (DIAL_R - 1.5) - smallLen / 2;
+          const sx = DIAL_CX + arcR * Math.cos(baseRad);
+          const sy = DIAL_CY + arcR * Math.sin(baseRad);
+          const ex = DIAL_CX + arcR * Math.cos(targetRad);
+          const ey = DIAL_CY + arcR * Math.sin(targetRad);
           const largeArc = (targetAngle - baseAngle) > 180 ? 1 : 0;
 
-          svg += `
-            <path d="M ${sx.toFixed(2)},${sy.toFixed(2)} A ${arcR},${arcR} 0 ${largeArc},1 ${ex.toFixed(2)},${ey.toFixed(2)}"
-              fill="none" stroke="#f59e0b" stroke-width="11" stroke-linecap="round" opacity="0.5"/>
+          underSvg += `
+            <path d="M ${sx.toFixed(2)},${sy.toFixed(2)} A ${arcR.toFixed(2)},${arcR.toFixed(2)} 0 ${largeArc},1 ${ex.toFixed(2)},${ey.toFixed(2)}"
+              fill="none" stroke="#f59e0b" stroke-width="${smallLen.toFixed(1)}" stroke-linecap="butt" opacity="0.42"/>
           `;
 
-          for (let step = 1; step <= extraTicks; step++) {
-            const stepW = baseWeight + step * scale.smallStep;
-            const a = ((stepW / scale.max) * 360 - 90) * Math.PI / 180;
-            const px = DIAL_CX + (DIAL_R - 10) * Math.cos(a);
-            const py = DIAL_CY + (DIAL_R - 10) * Math.sin(a);
-            svg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.6" fill="#d97706" class="hint-pulse"/>`;
-          }
+          const targetTick = getTickStyle(target, scale);
+          const tx1 = DIAL_CX + targetTick.outerR * Math.cos(targetRad);
+          const ty1 = DIAL_CY + targetTick.outerR * Math.sin(targetRad);
+          const tx2 = DIAL_CX + targetTick.innerR * Math.cos(targetRad);
+          const ty2 = DIAL_CY + targetTick.innerR * Math.sin(targetRad);
+
+          topSvg += `
+            <line x1="${tx1.toFixed(2)}" y1="${ty1.toFixed(2)}" x2="${tx2.toFixed(2)}" y2="${ty2.toFixed(2)}"
+              stroke="#ea580c" stroke-width="${targetTick.width.toFixed(1)}" stroke-linecap="round"
+              style="filter: drop-shadow(0 0 2.5px rgba(249, 115, 22, 0.95));"/>
+          `;
         }
 
-        els.hintOverlayLayer.innerHTML = svg;
-        els.modalHintOverlayLayer.innerHTML = svg;
+        els.hintOverlayLayer.innerHTML = underSvg;
+        els.modalHintOverlayLayer.innerHTML = underSvg;
+        els.hintTicksTopLayer.innerHTML = topSvg;
+        els.modalHintTicksTopLayer.innerHTML = topSvg;
       }
 
       /* ===================================================================
@@ -2439,6 +2478,11 @@
       function updateSpeech(html, isHint = false) {
         els.speechText.innerHTML = html;
         els.hintLevelBadge.classList.toggle('hidden', !isHint);
+
+        if (isHint) {
+          els.modalScaleSubtext.className = 'mt-1.5 text-sm sm:text-base font-bold text-slate-800 bg-amber-50 border-2 border-amber-300 rounded-xl px-3.5 py-1.5 text-center shrink-0 max-w-2xl leading-snug';
+          els.modalScaleSubtext.innerHTML = `<span class="inline-block bg-amber-200 text-amber-900 font-black px-2 py-0.5 rounded-full mr-1.5 text-xs sm:text-sm">${els.hintLevelBadge.textContent}</span>${html}`;
+        }
 
         if (mp && mp.isTeachingReview && isHint) {
           els.teachingHintText.innerHTML = html;
@@ -2471,23 +2515,23 @@
         setCustomerVisual(state.currentCustomer, 'hint', false);
 
         if (state.hintLevel === 1) {
-          els.hintLevelBadge.textContent = '💡 貼士 1/2';
+          els.hintLevelBadge.textContent = '💡 提示 1/2';
           if (extraTicks === 0) {
             updateSpeech(
-              `唔好心急呀！呢個係 <b>${scale.name}</b>，每 1 小格係 <span class="text-sky-700 font-black">${scale.smallStep} g</span>。你睇真啲，紅色指針啱啱好指正綠色發光嘅刻度 <span class="text-emerald-700 font-black">${baseLabel}</span> 喎！`,
+              `別心急！這是 <b>${scale.name}</b>，每 1 小格代表 <span class="text-sky-700 font-black">${scale.smallStep} g</span>。請仔細觀察，紅色指針正好指著綠色發光的刻度 <span class="text-emerald-700 font-black">${baseLabel}</span> 呢！`,
               true
             );
           } else {
             updateSpeech(
-              `唔好心急呀！呢個係 <b>${scale.name}</b>，每 1 小格係 <span class="text-sky-700 font-black">${scale.smallStep} g</span>。指針啱啱過咗 <span class="text-emerald-700 font-black">${baseLabel}</span> 喎，數下過咗幾多小格啦！`,
+              `別心急！這是 <b>${scale.name}</b>，每 1 小格代表 <span class="text-sky-700 font-black">${scale.smallStep} g</span>。指針剛剛越過 <span class="text-emerald-700 font-black">${baseLabel}</span>，請數數多出了多少小格！`,
               true
             );
           }
         } else {
-          els.hintLevelBadge.textContent = '💡 貼士 2/2';
+          els.hintLevelBadge.textContent = '💡 提示 2/2';
           if (extraTicks === 0) {
             updateSpeech(
-              `望下綠色發光位！指針指正刻度 <span class="text-emerald-700 font-black">${baseLabel}</span>，唔使加細格，所以答案係幾多呢？`,
+              `看看綠色發光的位置！指針正好指著刻度 <span class="text-emerald-700 font-black">${baseLabel}</span>，無須加上細格，答案是多少呢？`,
               true
             );
           } else {
@@ -2495,7 +2539,7 @@
               ? `${baseLabel} + ${extraTicks} × ${scale.smallStep} g = ？`
               : `${baseWeight} + ${extraTicks} × ${scale.smallStep} = ？`;
             updateSpeech(
-              `我哋一齊數啦！由 <span class="text-emerald-700 font-black">${baseLabel}</span> 順時針數多 <span class="text-amber-700 font-black">${extraTicks} 小格</span>，每格 ${scale.smallStep} g，即係 <b>${calcExpr}</b>`,
+              `我們一起數數吧！由 <span class="text-emerald-700 font-black">${baseLabel}</span> 順時針多數 <span class="text-amber-700 font-black">${extraTicks} 小格</span>，每格 ${scale.smallStep} g，即是 <b>${calcExpr}</b>`,
               true
             );
           }
@@ -2731,6 +2775,7 @@
           els.streakCount.textContent = state.streak;
 
           els.hintBtn.disabled = true;
+          els.modalHintBtn.disabled = true;
           els.submitKeypadBtn.disabled = true;
           document.querySelectorAll('.mc-opt').forEach((b) => { b.disabled = true; });
 
@@ -2775,6 +2820,7 @@
         state.keypadActiveField = 'kg';
 
         els.hintBtn.disabled = false;
+        els.modalHintBtn.disabled = false;
         els.submitKeypadBtn.disabled = false;
 
         // Pick a customer different from the previous one
@@ -2911,6 +2957,11 @@
       });
 
       els.hintBtn.addEventListener('click', () => {
+        playSound('click');
+        triggerProgressiveHint();
+      });
+
+      els.modalHintBtn.addEventListener('click', () => {
         playSound('click');
         triggerProgressiveHint();
       });
@@ -3559,6 +3610,7 @@
         state.isSolved = false;
         state.hintLevel = 0;
         els.hintBtn.disabled = false;
+        els.modalHintBtn.disabled = false;
 
         const scale = SCALES[q.scaleId];
         const item = ITEMS.find((it) => it.id === q.itemId) || ITEMS[0];
@@ -3836,7 +3888,7 @@
 
           const maxCount = Math.max(1, correctCnt, wrongCnt);
           const bars = [
-            { label: `✅ 答啱 (${correctLabel})`, count: correctCnt, cls: 'bg-gradient-to-t from-emerald-600 to-emerald-400', isCorrect: true },
+            { label: `✅ 答對 (${correctLabel})`, count: correctCnt, cls: 'bg-gradient-to-t from-emerald-600 to-emerald-400', isCorrect: true },
             { label: '❌ 答錯 / 未答', count: wrongCnt, cls: 'bg-gradient-to-t from-rose-600 to-rose-400', isCorrect: false }
           ];
 
@@ -3977,7 +4029,7 @@
         }).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
 
         if (ranked.length === 0) {
-          kEls.podiumStage.innerHTML = `<div class="text-slate-300 font-bold text-lg">今場比賽未有學生參賽</div>`;
+          kEls.podiumStage.innerHTML = `<div class="text-slate-300 font-bold text-lg">本場比賽暫無學生參賽</div>`;
           return;
         }
 
@@ -4022,12 +4074,12 @@
         const name = kEls.stuNameInput.value.trim();
 
         if (!/^\d{4}$/.test(code)) {
-          kEls.stuJoinError.textContent = '請輸入正確嘅 4 位數字房號！';
+          kEls.stuJoinError.textContent = '請輸入正確的 4 位數字房號！';
           kEls.stuJoinError.classList.remove('hidden');
           return;
         }
         if (!name) {
-          kEls.stuJoinError.textContent = '請輸入你嘅名稱或學號！';
+          kEls.stuJoinError.textContent = '請輸入你的名稱或學號！';
           kEls.stuJoinError.classList.remove('hidden');
           return;
         }
@@ -4052,15 +4104,15 @@
             try {
               res = await gasPost({ action: 'joinRoom', code, player: playerPayload });
               if (res && res.ok) break;
-              lastErr = new Error((res && res.error) || '搵唔到呢個房間，請確認房號！');
-              if (res && res.error && res.error.includes('搵唔到')) break;
+              lastErr = new Error((res && res.error) || '找不到此房間，請確認房號！');
+              if (res && res.error && (res.error.includes('搵唔到') || res.error.includes('找不到'))) break;
             } catch (e) {
               lastErr = e;
             }
             await new Promise((r) => setTimeout(r, 600));
           }
           if (!res || !res.ok) {
-            throw lastErr || new Error('搵唔到呢個房間，請確認房號！');
+            throw lastErr || new Error('找不到此房間，請確認房號！');
           }
 
           if (res.serverTime) {
@@ -4164,7 +4216,7 @@
         const secText = (elapsedMs / 1000).toFixed(1);
         kEls.stuMcPanel.classList.add('hidden');
         kEls.stuKeypadPanel.classList.add('hidden');
-        kEls.stuSubmittedAnswerText.textContent = `你提交咗：${formatWeight(val, scale.unit)}（用時 ${secText} 秒）`;
+        kEls.stuSubmittedAnswerText.textContent = `你已提交：${formatWeight(val, scale.unit)}（用時 ${secText} 秒）`;
         kEls.stuSubmittedBox.classList.remove('hidden');
 
         // Auto-retry up to 3 times so answers are never lost when 30 students submit together
@@ -4223,7 +4275,7 @@
               mp.studentSubmittedQ = qIdx;
               kEls.stuMcPanel.classList.add('hidden');
               kEls.stuKeypadPanel.classList.add('hidden');
-              kEls.stuSubmittedAnswerText.textContent = `你提交咗：${formatWeight(alreadyAns.value, scale.unit)}`;
+              kEls.stuSubmittedAnswerText.textContent = `你已提交：${formatWeight(alreadyAns.value, scale.unit)}`;
               kEls.stuSubmittedBox.classList.remove('hidden');
             } else {
               kEls.stuSubmittedBox.classList.add('hidden');
@@ -4261,12 +4313,12 @@
             const secText = ((ans.timeMs || 0) / 1000).toFixed(1);
             kEls.stuResultView.className = 'w-full max-w-md rounded-3xl p-6 text-center shadow-2xl border-2 border-emerald-300 bg-emerald-600/90 animate-bubble';
             kEls.stuResEmoji.textContent = '🎉';
-            kEls.stuResTitle.textContent = `答啱咗！用時 ${secText} 秒`;
+            kEls.stuResTitle.textContent = `答對了！用時 ${secText} 秒`;
             kEls.stuResPoints.textContent = `+${ans.points} 分`;
           } else if (ans) {
             kEls.stuResultView.className = 'w-full max-w-md rounded-3xl p-6 text-center shadow-2xl border-2 border-rose-300 bg-rose-600/85 animate-bubble';
             kEls.stuResEmoji.textContent = '😅';
-            kEls.stuResTitle.textContent = '差少少！下次再加油！';
+            kEls.stuResTitle.textContent = '差一點點！下次再接再厲！';
             kEls.stuResPoints.textContent = '+0 分';
           } else {
             kEls.stuResultView.className = 'w-full max-w-md rounded-3xl p-6 text-center shadow-2xl border-2 border-amber-300 bg-amber-600/85 animate-bubble';
@@ -4330,7 +4382,7 @@
         playSound('click');
         const url = kEls.gasUrlInput.value.trim();
         if (!url.startsWith('https://script.google.com/')) {
-          kEls.roleModalError.textContent = '請貼上正確嘅 GAS 網址（以 https://script.google.com/ 開頭，/exec 結尾）';
+          kEls.roleModalError.textContent = '請貼上正確的 GAS 網址（以 https://script.google.com/ 開頭，/exec 結尾）';
           kEls.roleModalError.classList.remove('hidden');
           return;
         }
@@ -4349,7 +4401,7 @@
       kEls.chooseTeacherBtn.addEventListener('click', () => {
         playSound('click');
         if (!getGasUrl()) {
-          kEls.roleModalError.textContent = '請先喺上面貼上 GAS 連線網址並按「儲存」！';
+          kEls.roleModalError.textContent = '請先在上方貼上 GAS 連線網址並按「儲存」！';
           kEls.roleModalError.classList.remove('hidden');
           return;
         }
@@ -4362,7 +4414,7 @@
       kEls.chooseStudentBtn.addEventListener('click', () => {
         playSound('click');
         if (!getGasUrl()) {
-          kEls.roleModalError.textContent = '請先喺上面貼上 GAS 連線網址並按「儲存」！';
+          kEls.roleModalError.textContent = '請先在上方貼上 GAS 連線網址並按「儲存」！';
           kEls.roleModalError.classList.remove('hidden');
           return;
         }
