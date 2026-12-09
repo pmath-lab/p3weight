@@ -274,8 +274,8 @@
       padding: clamp(4px, 0.8cqh, 8px) clamp(12px, 1.8cqw, 18px);
     }
     .stage-modal-dial {
-      width: min(56cqh, 310px);
-      height: min(56cqh, 310px);
+      width: min(calc(96dvh - 108px), calc(96vw - 40px));
+      height: min(calc(96dvh - 108px), calc(96vw - 40px));
     }
 
     /* Ultra-Compact Top Bars for Landscape Phones (Keep Text >= 14px) */
@@ -590,6 +590,9 @@
       <button type="button" data-scale="orange" class="scale-pill btn-game px-2.5 py-0.5 rounded-full text-sm font-black shrink-0">
         🟠 1000g
       </button>
+      <button type="button" data-scale="g2000" class="scale-pill btn-game px-2.5 py-0.5 rounded-full text-sm font-black shrink-0" title="2000g 藍磅（每小格 10g）">
+        🔷 2000g
+      </button>
       <button type="button" data-scale="kg2" class="scale-pill btn-game px-2.5 py-0.5 rounded-full text-sm font-black shrink-0">
         🍑 2kg
       </button>
@@ -699,7 +702,7 @@
                 <stop offset="100%" stop-color="#65a30d" />
               </linearGradient>
 
-              <!-- Blue Scale Gradients -->
+              <!-- Blue Scale Gradients (500 g) -->
               <linearGradient id="gradBlueBody" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#38bdf8" />
                 <stop offset="55%" stop-color="#0ea5e9" />
@@ -708,6 +711,17 @@
               <linearGradient id="gradBluePan" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stop-color="#7dd3fc" />
                 <stop offset="100%" stop-color="#0ea5e9" />
+              </linearGradient>
+
+              <!-- Royal Blue Scale Gradients (2000 g / GRAD 10g Classroom Scale) -->
+              <linearGradient id="gradRoyalBlueBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0ea5e9" />
+                <stop offset="50%" stop-color="#1d6fd6" />
+                <stop offset="100%" stop-color="#1e40af" />
+              </linearGradient>
+              <linearGradient id="gradRoyalBluePan" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#0284c7" />
               </linearGradient>
 
               <!-- Orange Scale Gradients -->
@@ -956,43 +970,7 @@
         </div>
       </div>
 
-      <!-- =================================================================
-           LAYER 5B (z-50): MAGNIFIER MODAL (Zoomed-in Crisp Scale Dial)
-           ================================================================= -->
-      <div id="magnifierModal" class="hidden absolute inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
-        <div class="bg-white rounded-2xl sm:rounded-3xl shadow-2xl border-4 border-sky-200 p-2.5 sm:p-4 flex flex-col items-center max-w-[94%] max-h-[94%] animate-bubble relative">
-          <div class="w-full flex items-center justify-between gap-3 mb-1.5">
-            <div class="flex items-center gap-1.5">
-              <span class="stage-action-btn !p-0">🔍</span>
-              <h3 id="modalScaleTitle" class="stage-action-btn !p-0 font-black text-slate-800">放大磅面：1000 g 橙磅</h3>
-            </div>
-            <button id="closeMagnifierBtn" type="button"
-              class="stage-badge-text btn-game bg-slate-100 hover:bg-slate-200 text-slate-700 font-black rounded-full">
-              ✕ 關閉
-            </button>
-          </div>
 
-          <!-- Large Zoomed Dial SVG (Scales smoothly with stage height on landscape phones) -->
-          <div class="stage-modal-dial aspect-square">
-            <svg id="modalDialSvg" viewBox="78 200 224 224" class="w-full h-full drop-shadow-md">
-              <circle cx="190" cy="312" r="106" fill="#0f172a" opacity="0.12" />
-              <circle cx="190" cy="312" r="102" fill="url(#dialFaceGrad)" stroke="#1e293b" stroke-width="3.5" />
-              <g id="modalHintOverlayLayer"></g>
-              <g id="modalDialTicksLayer"></g>
-              <text id="modalDialCapacityText" x="190" y="274" text-anchor="middle" font-size="18" font-weight="800" fill="#1e293b">1000 g</text>
-              <g id="modalNeedleGroup" transform="rotate(0, 190, 312)" filter="url(#needleShadow)">
-                <polygon points="190,224 185.5,312 183,332 197,332 194.5,312" fill="#ef4444" stroke="#b91c1c" stroke-width="0.8" stroke-linejoin="round" />
-                <circle cx="190" cy="312" r="7.5" fill="#ef4444" stroke="#b91c1c" stroke-width="1.2" />
-                <circle cx="190" cy="312" r="3" fill="#fee2e2" />
-              </g>
-            </svg>
-          </div>
-
-          <p id="modalScaleSubtext" class="mt-1 stage-badge-text font-bold text-slate-500 text-center">
-            細心數清楚每 1 小格代表幾多克！
-          </p>
-        </div>
-      </div>
 
       <!-- =================================================================
            LAYER 5C (z-50): KAHOOT TEACHER OVERLAY (Lobby / Result Chart / Leaderboard / Podium)
@@ -1142,6 +1120,44 @@
 
     </div>
   </main>
+
+  <!-- =====================================================================
+       FULL-VIEWPORT MAGNIFIER MODAL (Maximized Crisp Scale Dial)
+       ===================================================================== -->
+  <div id="magnifierModal" class="hidden fixed inset-0 z-[90] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-3">
+    <div class="bg-white rounded-2xl sm:rounded-3xl shadow-2xl border-4 border-sky-200 px-3 py-2.5 sm:px-5 sm:py-3.5 flex flex-col items-center max-w-[96vw] max-h-[96dvh] animate-bubble relative">
+      <div class="w-full flex items-center justify-between gap-4 mb-1.5 shrink-0">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="text-lg sm:text-2xl">🔍</span>
+          <h3 id="modalScaleTitle" class="text-base sm:text-xl font-black text-slate-800 truncate">放大磅面：1000 g 橙磅</h3>
+        </div>
+        <button id="closeMagnifierBtn" type="button"
+          class="btn-game bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm sm:text-base font-black px-3.5 py-1 rounded-full shrink-0">
+          ✕ 關閉
+        </button>
+      </div>
+
+      <!-- Maximized Zoomed Dial SVG (Fills available viewport height & width) -->
+      <div class="stage-modal-dial aspect-square shrink-0 flex items-center justify-center">
+        <svg id="modalDialSvg" viewBox="82 204 216 216" class="w-full h-full drop-shadow-md">
+          <circle cx="190" cy="312" r="106" fill="#0f172a" opacity="0.12" />
+          <circle cx="190" cy="312" r="102" fill="url(#dialFaceGrad)" stroke="#1e293b" stroke-width="3.5" />
+          <g id="modalHintOverlayLayer"></g>
+          <g id="modalDialTicksLayer"></g>
+          <text id="modalDialCapacityText" x="190" y="274" text-anchor="middle" font-size="18" font-weight="800" fill="#1e293b">1000 g</text>
+          <g id="modalNeedleGroup" transform="rotate(0, 190, 312)" filter="url(#needleShadow)">
+            <polygon points="190,224 185.5,312 183,332 197,332 194.5,312" fill="#ef4444" stroke="#b91c1c" stroke-width="0.8" stroke-linejoin="round" />
+            <circle cx="190" cy="312" r="7.5" fill="#ef4444" stroke="#b91c1c" stroke-width="1.2" />
+            <circle cx="190" cy="312" r="3" fill="#fee2e2" />
+          </g>
+        </svg>
+      </div>
+
+      <p id="modalScaleSubtext" class="mt-1 text-sm sm:text-base font-bold text-slate-500 text-center shrink-0">
+        細心數清楚每 1 小格代表幾多克！
+      </p>
+    </div>
+  </div>
 
   <!-- =====================================================================
        KAHOOT ROLE SELECTION MODAL (Teacher vs Student)
@@ -1398,7 +1414,7 @@
       document.addEventListener('contextmenu', (e) => e.preventDefault());
 
       /* ===================================================================
-         1. EXACT HONG KONG PRIMARY SCHOOL TEXTBOOK SCALES
+1. EXACT HONG KONG PRIMARY SCHOOL TEXTBOOK & CLASSROOM SCALES
          =================================================================== */
       const SCALES = {
         green: {
@@ -1436,6 +1452,19 @@
           ticksPerMajor: 10,
           bodyGrad: 'url(#gradOrangeBody)',
           panGrad: 'url(#gradOrangePan)'
+        },
+        g2000: {
+          id: 'g2000',
+          name: '2000g 藍磅',
+          unit: 'g',
+          max: 2000,
+          superMajorStep: 500,  // 0, 500, 1000, 1500 (large bold numbers)
+          majorStep: 100,       // 100, 200, 300, ..., 1900 (smaller bold numbers)
+          mediumStep: 50,       // 50, 150, 250, ... (medium ticks)
+          smallStep: 10,        // 10g per small tick (200 divisions, GRAD. 10g)
+          ticksPerMajor: 10,
+          bodyGrad: 'url(#gradRoyalBlueBody)',
+          panGrad: 'url(#gradRoyalBluePan)'
         },
         kg2: {
           id: 'kg2',
@@ -1488,7 +1517,7 @@
       };
 
       /* ===================================================================
-         2. 6 EXPRESSIVE SVG CUSTOMERS (Behind the Counter)
+2. 6 EXPRESSIVE SVG CUSTOMERS (Behind the Counter)
          =================================================================== */
       const CUSTOMERS = [
         {
@@ -1697,7 +1726,7 @@
       ];
 
       /* ===================================================================
-         3. 10 DETAILED SVG OBJECTS TO WEIGH & MAIL
+3. 16 DETAILED SVG OBJECTS TO WEIGH & MAIL
          =================================================================== */
       const ITEMS = [
         {
@@ -1723,8 +1752,8 @@
         },
         {
           id: 'pineapple', name: '菠蘿', measure: '個',
-          scales: ['orange'], minW: 620, maxW: 960,
-          classicWeight: { orange: 860 }, stampIcon: '🍍', stampColor: '#d97706',
+          scales: ['orange', 'g2000'], minW: 620, maxW: 960,
+          classicWeight: { orange: 860, g2000: 840 }, stampIcon: '🍍', stampColor: '#d97706',
           renderSvg: () => `
             <g transform="translate(190, 74)">
               <path d="M 0,-70 L -14,-28 L 14,-28 Z" fill="#16a34a" stroke="#15803d" stroke-width="1.2"/>
@@ -1788,7 +1817,7 @@
         },
         {
           id: 'cookies', name: '曲奇餅盒', measure: '盒',
-          scales: ['blue', 'orange'], minW: 320, maxW: 780,
+          scales: ['blue', 'orange', 'g2000'], minW: 320, maxW: 780,
           stampIcon: '🍪', stampColor: '#b45309',
           renderSvg: () => `
             <g transform="translate(190, 96)">
@@ -1828,7 +1857,7 @@
         },
         {
           id: 'book', name: '故事書', measure: '本',
-          scales: ['green', 'blue', 'orange'], minW: 150, maxW: 660,
+          scales: ['green', 'blue', 'orange', 'g2000'], minW: 150, maxW: 660,
           stampIcon: '📖', stampColor: '#0d9488',
           renderSvg: () => `
             <g transform="translate(190, 102)">
@@ -1854,7 +1883,7 @@
         },
         {
           id: 'gift', name: '禮物盒', measure: '份',
-          scales: ['green', 'blue', 'orange'], minW: 180, maxW: 880,
+          scales: ['green', 'blue', 'orange', 'g2000'], minW: 180, maxW: 880,
           stampIcon: '🎁', stampColor: '#9333ea',
           renderSvg: () => `
             <g transform="translate(190, 90)">
@@ -1881,8 +1910,8 @@
         },
         {
           id: 'pomelo', name: '大柚子', measure: '個',
-          scales: ['kg5a', 'kg5b', 'kg3', 'kg2'], minW: 1100, maxW: 2600,
-          classicWeight: { kg5a: 1600 }, stampIcon: '🍈', stampColor: '#65a30d',
+          scales: ['kg5a', 'kg5b', 'kg3', 'kg2', 'g2000'], minW: 1100, maxW: 2600,
+          classicWeight: { kg5a: 1600, g2000: 1360 }, stampIcon: '🍈', stampColor: '#65a30d',
           renderSvg: () => `
             <g transform="translate(190, 72)">
               <path d="M 0,-56 Q 6,-68 18,-66" fill="none" stroke="#4d7c0f" stroke-width="5" stroke-linecap="round"/>
@@ -1898,8 +1927,8 @@
         },
         {
           id: 'coconut', name: '椰子', measure: '個',
-          scales: ['kg3', 'kg2', 'kg5a', 'kg5b'], minW: 1100, maxW: 2400,
-          classicWeight: { kg3: 1900 }, stampIcon: '🥥', stampColor: '#78350f',
+          scales: ['kg3', 'kg2', 'kg5a', 'kg5b', 'g2000'], minW: 1100, maxW: 2400,
+          classicWeight: { kg3: 1900, g2000: 1580 }, stampIcon: '🥥', stampColor: '#78350f',
           renderSvg: () => `
             <g transform="translate(190, 74)">
               <ellipse cx="0" cy="4" rx="52" ry="50" fill="#92400e" stroke="#451a03" stroke-width="2.4"/>
@@ -1914,8 +1943,8 @@
         },
         {
           id: 'carrots', name: '紅蘿蔔', measure: '束',
-          scales: ['kg5b', 'kg5a', 'kg3', 'kg2'], minW: 900, maxW: 3600,
-          classicWeight: { kg5b: 2400 }, stampIcon: '🥕', stampColor: '#ea580c',
+          scales: ['kg5b', 'kg5a', 'kg3', 'kg2', 'g2000'], minW: 900, maxW: 3600,
+          classicWeight: { kg5b: 2400, g2000: 1240 }, stampIcon: '🥕', stampColor: '#ea580c',
           renderSvg: () => `
             <g transform="translate(190, 96)">
               <!-- Leafy Greens -->
@@ -1936,8 +1965,8 @@
         },
         {
           id: 'corn', name: '粟米', measure: '袋',
-          scales: ['kg2', 'kg3'], minW: 650, maxW: 1750,
-          classicWeight: { kg2: 1050 }, stampIcon: '🌽', stampColor: '#eab308',
+          scales: ['kg2', 'kg3', 'g2000'], minW: 650, maxW: 1750,
+          classicWeight: { kg2: 1050, g2000: 1070 }, stampIcon: '🌽', stampColor: '#eab308',
           renderSvg: () => `
             <g transform="translate(190, 92)">
               <!-- Back Corn -->
@@ -1972,8 +2001,8 @@
         },
         {
           id: 'rice', name: '香米', measure: '包',
-          scales: ['kg2', 'kg3', 'kg5a', 'kg5b'], minW: 1000, maxW: 4500,
-          stampIcon: '🌾', stampColor: '#d97706',
+          scales: ['kg2', 'kg3', 'kg5a', 'kg5b', 'g2000'], minW: 1000, maxW: 4500,
+          classicWeight: { g2000: 1750 }, stampIcon: '🌾', stampColor: '#d97706',
           renderSvg: () => `
             <g transform="translate(190, 82)">
               <rect x="-48" y="-36" width="96" height="82" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/>
@@ -1985,7 +2014,7 @@
       ];
 
       /* ===================================================================
-         4. WEB AUDIO API SOUND SYNTHESIZER
+4. WEB AUDIO API SOUND SYNTHESIZER
          =================================================================== */
       let audioCtx = null;
       let isMuted = false;
@@ -2103,10 +2132,10 @@
       }
 
       /* ===================================================================
-         5. GAME STATE & DOM REFERENCES
+5. GAME STATE & DOM REFERENCES
          =================================================================== */
       const state = {
-        scaleFilter: 'mixed',     // 'mixed' | 'green' | 'blue' | 'orange' | 'kg2' | 'kg3' | 'kg5a' | 'kg5b'
+        scaleFilter: 'mixed',     // 'mixed' | 'mixed_g' | 'mixed_kg' | 'green' | 'blue' | 'orange' | 'g2000' | 'kg2' | 'kg3' | 'kg5a' | 'kg5b'
         inputMode: 'mc',          // 'mc' | 'keypad'
         sentCount: 0,
         streak: 0,
@@ -2198,7 +2227,7 @@
       };
 
       /* ===================================================================
-         6. RESPONSIVE 16:9 STAGE FITTER (Zero Scrollbars, Pixel-Perfect Layers)
+6. RESPONSIVE 16:9 STAGE FITTER (Zero Scrollbars, Pixel-Perfect Layers)
          =================================================================== */
       function fitStageToViewport() {
         const isShortLandscape = window.innerHeight <= 540;
@@ -2220,7 +2249,7 @@
       }
 
       /* ===================================================================
-         7. EXACT SVG SCALE DIAL RENDERER (Main Scale + Magnifier Modal Sync)
+7. EXACT SVG SCALE DIAL RENDERER (Main Scale + Magnifier Modal Sync)
          =================================================================== */
       const DIAL_CX = 190;
       const DIAL_CY = 312;
@@ -2244,12 +2273,17 @@
         els.panTop.setAttribute('fill', scale.panGrad);
 
         const isKg = scale.unit === 'kg';
+        const isG2000 = scale.id === 'g2000';
         els.scaleStem.classList.toggle('hidden', isKg);
         els.scaleDualRods.classList.toggle('hidden', !isKg);
 
         const capacityLabel = isKg ? `${scale.max / 1000} kg` : `${scale.max} g`;
-        els.dialCapacityText.textContent = capacityLabel;
-        els.modalDialCapacityText.textContent = capacityLabel;
+        els.dialCapacityText.textContent = isG2000 ? 'CAP. 2kg' : capacityLabel;
+        els.modalDialCapacityText.textContent = isG2000 ? 'CAP. 2kg' : capacityLabel;
+        els.dialCapacityText.setAttribute('font-size', isG2000 ? '11.5' : '18');
+        els.modalDialCapacityText.setAttribute('font-size', isG2000 ? '11.5' : '18');
+        els.dialCapacityText.setAttribute('y', isG2000 ? '284' : '274');
+        els.modalDialCapacityText.setAttribute('y', isG2000 ? '284' : '274');
         els.modalScaleTitle.textContent = `放大磅面：${scale.name}`;
         els.modalScaleSubtext.textContent = `呢個磅最大量度 ${capacityLabel}，每 1 小格代表 ${scale.smallStep} g！`;
 
@@ -2261,19 +2295,23 @@
           const angleDeg = (val / scale.max) * 360;
           const rad = ((angleDeg - 90) * Math.PI) / 180;
 
+          const isSuperMajor = Boolean(scale.superMajorStep && val % scale.superMajorStep === 0);
           const isMajor = val % scale.majorStep === 0;
           const isMedium = scale.mediumStep && !isMajor && (val % scale.mediumStep === 0);
 
           const outerR = DIAL_R - 1.5;
-          let innerR = outerR - 9.5;
-          let strokeW = 1.7;
+          let innerR = outerR - (isG2000 ? 6.5 : 9.5);
+          let strokeW = isG2000 ? 0.85 : 1.7;
 
-          if (isMajor) {
-            innerR = outerR - 17;
-            strokeW = 3.2;
+          if (isSuperMajor) {
+            innerR = outerR - 15.5;
+            strokeW = 3.0;
+          } else if (isMajor) {
+            innerR = outerR - (isG2000 ? 12 : 17);
+            strokeW = isG2000 ? 2.0 : 3.2;
           } else if (isMedium) {
-            innerR = outerR - (scale.id === 'kg2' ? 16 : 13.5);
-            strokeW = scale.id === 'kg2' ? 3 : 2.4;
+            innerR = outerR - (scale.id === 'kg2' ? 16 : isG2000 ? 9.5 : 13.5);
+            strokeW = scale.id === 'kg2' ? 3 : isG2000 ? 1.35 : 2.4;
           }
 
           const x1 = DIAL_CX + outerR * Math.cos(rad);
@@ -2283,7 +2321,22 @@
 
           ticksSvg += `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" stroke="#0f172a" stroke-width="${strokeW}" stroke-linecap="round"/>`;
 
-          if (isMajor) {
+          if (isG2000 && isMajor) {
+            if (isSuperMajor) {
+              const labelR = val === 0 ? 72 : (val === 1000 ? 58 : 61);
+              const lx = DIAL_CX + labelR * Math.cos(rad);
+              const ly = DIAL_CY + labelR * Math.sin(rad);
+              ticksSvg += `<text x="${lx.toFixed(2)}" y="${ly.toFixed(2)}" text-anchor="middle" dominant-baseline="central" font-size="15.5" font-weight="900" fill="#0f172a">${val}</text>`;
+              if (val === 0) {
+                ticksSvg += `<text x="${(lx + 7.5).toFixed(2)}" y="${(ly + 3.2).toFixed(2)}" text-anchor="start" dominant-baseline="central" font-size="8.5" font-weight="800" fill="#334155">g</text>`;
+              }
+            } else {
+              const labelR = (val === 900 || val === 1100) ? 78 : 75.5;
+              const lx = DIAL_CX + labelR * Math.cos(rad);
+              const ly = DIAL_CY + labelR * Math.sin(rad);
+              ticksSvg += `<text x="${lx.toFixed(2)}" y="${ly.toFixed(2)}" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="800" fill="#1e293b">${val}</text>`;
+            }
+          } else if (isMajor) {
             const labelR = val === 0 ? 73 : (scale.id === 'blue' ? 68 : 66);
             const lx = DIAL_CX + labelR * Math.cos(rad);
             const ly = DIAL_CY + labelR * Math.sin(rad);
@@ -2293,6 +2346,10 @@
           }
         }
 
+        if (isG2000) {
+          ticksSvg += `<text x="${DIAL_CX}" y="${DIAL_CY + 32}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#475569">GRAD. 10g</text>`;
+        }
+
         els.dialTicksLayer.innerHTML = ticksSvg;
         els.modalDialTicksLayer.innerHTML = ticksSvg;
         els.hintOverlayLayer.innerHTML = '';
@@ -2300,7 +2357,7 @@
       }
 
       /* ===================================================================
-         8. GLOWING DIAL HINT OVERLAY (Level 1: Major Mark | Level 2: Arc + Dots)
+8. GLOWING DIAL HINT OVERLAY (Level 1: Major Mark | Level 2: Arc + Dots)
          =================================================================== */
       function getHintAnchor(target, scale) {
         const majorBase = Math.floor(target / scale.majorStep) * scale.majorStep;
@@ -2368,7 +2425,7 @@
       }
 
       /* ===================================================================
-         9. CUSTOMER VISUALS & PROGRESSIVE HINT DIALOGUE
+9. CUSTOMER VISUALS & PROGRESSIVE HINT DIALOGUE
          =================================================================== */
       function setCustomerVisual(customer, mood, animateEnter = false) {
         const cls = animateEnter
@@ -2446,7 +2503,7 @@
       }
 
       /* ===================================================================
-         10. PACKAGING & SHIPPING ANIMATION OVERLAY (On Correct Answer)
+10. PACKAGING & SHIPPING ANIMATION OVERLAY (On Correct Answer)
          =================================================================== */
       function clearAllTimers() {
         state.timers.forEach(t => clearTimeout(t));
@@ -2543,7 +2600,7 @@
       }
 
       /* ===================================================================
-         11. QUESTION GENERATION, DISTRACTORS & ANSWER CHECKING
+11. QUESTION GENERATION, DISTRACTORS & ANSWER CHECKING
          =================================================================== */
       function generateOptions(target, scale) {
         const candidates = new Set([target]);
@@ -2727,7 +2784,7 @@
         state.lastCustomerId = customer.id;
 
         // Pick scale according to filter
-        const gScaleKeys = ['green', 'blue', 'orange'];
+        const gScaleKeys = ['green', 'blue', 'orange', 'g2000'];
         const kgScaleKeys = ['kg2', 'kg3', 'kg5a', 'kg5b'];
         const allScaleKeys = [...gScaleKeys, ...kgScaleKeys];
         let chosenScaleKey = state.scaleFilter;
@@ -2781,7 +2838,7 @@
       }
 
       /* ===================================================================
-         12. MODE & FILTER CONTROLS + SPRING PHYSICS LOOP
+12. MODE & FILTER CONTROLS + SPRING PHYSICS LOOP
          =================================================================== */
       function setInputMode(mode) {
         state.inputMode = mode;
@@ -2831,7 +2888,7 @@
       }
 
       /* ===================================================================
-         13. EVENT LISTENERS & INITIALIZATION
+13. EVENT LISTENERS & INITIALIZATION
          =================================================================== */
       document.querySelectorAll('.mode-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2996,7 +3053,7 @@
       }
 
       /* ===================================================================
-         14. KAHOOT COMPETITIVE MULTIPLAYER ENGINE (Google Apps Script Sync)
+14. KAHOOT COMPETITIVE MULTIPLAYER ENGINE (Google Apps Script Sync)
          =================================================================== */
       // ★ 已內置你的 GAS Web App 網址，全班免設定即連即玩！
       const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbwFlt6oT1ly0zdeoS_Lk-DEZsiHAncp_UZ1RDkQSGVixB4lSAxwZcmpZfXs5vqB7XMOaQ/exec';
@@ -3010,17 +3067,25 @@
 
       // Generate a unique client ID per browser tab (allows testing Teacher + Student in 2 tabs)
       function getOrCreateClientId() {
-        let id = sessionStorage.getItem('p3weight_client_id');
-        if (!id) {
-          id = 'u_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-          sessionStorage.setItem('p3weight_client_id', id);
+        try {
+          let id = sessionStorage.getItem('p3weight_client_id');
+          if (!id) {
+            id = 'u_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+            sessionStorage.setItem('p3weight_client_id', id);
+          }
+          return id;
+        } catch {
+          return 'u_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
         }
-        return id;
       }
 
       function getGasUrl() {
         if (DEFAULT_GAS_URL && DEFAULT_GAS_URL.trim()) return DEFAULT_GAS_URL.trim();
-        return (localStorage.getItem(GAS_STORAGE_KEY) || '').trim();
+        try {
+          return (localStorage.getItem(GAS_STORAGE_KEY) || '').trim();
+        } catch {
+          return '';
+        }
       }
 
       // JSONP 跨網域備援（解決預覽沙盒 blob: 或特殊網絡下 fetch POST/CORS 被阻擋的問題）
@@ -3260,7 +3325,7 @@
       }
 
       function generateKahootQuestions(scaleFilter, count = KAHOOT_TOTAL_Q) {
-        const gScaleKeys = ['green', 'blue', 'orange'];
+        const gScaleKeys = ['green', 'blue', 'orange', 'g2000'];
         const kgScaleKeys = ['kg2', 'kg3', 'kg5a', 'kg5b'];
         const pool = scaleFilter === 'mixed_g'
           ? gScaleKeys
@@ -4269,7 +4334,9 @@
           kEls.roleModalError.classList.remove('hidden');
           return;
         }
-        localStorage.setItem(GAS_STORAGE_KEY, url);
+        try {
+          localStorage.setItem(GAS_STORAGE_KEY, url);
+        } catch {}
         kEls.roleModalError.classList.add('hidden');
         refreshGasConfigUi();
       });
